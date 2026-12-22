@@ -1236,6 +1236,12 @@ func CIJobs(projID interface{}, id int, followBridge bool, bridgeName string) ([
 			if bridgeName != "" && bridge.Name != bridgeName {
 				continue
 			}
+			// A bridge job that has not created its downstream pipeline
+			// yet has no DownstreamPipeline; there are no bridged jobs to
+			// list for it yet.
+			if bridge.DownstreamPipeline == nil {
+				continue
+			}
 
 			// Switch to the new project name and downstream pipeline id
 			projID = bridge.DownstreamPipeline.ProjectID
